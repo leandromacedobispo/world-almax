@@ -16,8 +16,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Extrair pacote do jogo
         run: |
-          if [ -f World_Almax_v0.1.0_extracted.zip ]; then
-            unzip -q -o World_Almax_v0.1.0_extracted.zip -d extracted
+          if [ -f World_Almax_v0.2.0_extracted.zip ]; then
+            unzip -q -o World_Almax_v0.2.0_extracted.zip -d extracted
           else
             unzip -q -o World_Almax_GitHub.zip -d extracted
           fi
@@ -39,7 +39,7 @@ jobs:
           name: World Almax ${{ github.ref_name }}
           body: |
             World Almax ${{ github.ref_name }} — pacote com projeto Godot, launcher com atualização automática e instalador.
-            Baixe `World_Almax_Windows.zip` ou rode o instalador. O launcher busca novas releases sozinho.
+            Baixe 'World_Almax_Windows.zip' ou rode o instalador. O launcher busca novas releases sozinho.
           files: dist/World_Almax_Windows.zip
           draft: false
           prerelease: false
