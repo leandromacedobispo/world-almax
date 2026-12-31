@@ -16,8 +16,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Extrair pacote do jogo
         run: |
-          if [ -f World_Almax_v0.3.7_extracted.zip ]; then
-            unzip -q -o World_Almax_v0.3.7_extracted.zip -d extracted
+                  if [ -f World_Almax_v0.4.7_extracted.zip ]; then
+                      unzip -q -o World_Almax_v0.4.7_extracted.zip -d extracted
           else
             unzip -q -o World_Almax_GitHub.zip -d extracted
           fi
