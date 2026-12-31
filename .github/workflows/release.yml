@@ -16,8 +16,13 @@ jobs:
         uses: actions/checkout@v4
       - name: Extrair pacote do jogo
         run: |
-          unzip -q World_Almax_GitHub.zip -d extracted || unzip -q World_Almax_v0.1.0_extracted.zip -d extracted
+          if [ -f World_Almax_v0.1.0_extracted.zip ]; then
+            unzip -q -o World_Almax_v0.1.0_extracted.zip -d extracted
+          else
+            unzip -q -o World_Almax_GitHub.zip -d extracted
+          fi
           ls extracted
+          ls extracted/launcher
       - name: Empacotar jogo + launcher
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
