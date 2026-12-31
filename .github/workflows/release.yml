@@ -16,8 +16,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Extrair pacote do jogo
         run: |
-          if [ -f World_Almax_v0.2.1_extracted.zip ]; then
-            unzip -q -o World_Almax_v0.2.1_extracted.zip -d extracted
+          if [ -f World_Almax_v0.2.2_extracted.zip ]; then
+            unzip -q -o World_Almax_v0.2.2_extracted.zip -d extracted
           else
             unzip -q -o World_Almax_GitHub.zip -d extracted
           fi
@@ -29,7 +29,7 @@ jobs:
           echo "$VERSION" > extracted/launcher/version.txt
           mkdir -p dist
           cd extracted
-          zip -r "../dist/World_Almax_Windows.zip" jogo launcher previa README.md CLAUDE.md WorldAlmax.pck -x "*/.godot/*" "*.import" || true
+          zip -r "../dist/World_Almax_Windows.zip" jogo launcher previa README.md CLAUDE.md WorldAlmax.pck -x "*/.godot/**" "*.import" || true
           cd ..
           ls -lh dist/
       - name: Criar Release
