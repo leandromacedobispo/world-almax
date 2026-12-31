@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Extrair pacote do jogo
+        run: |
+          unzip -q World_Almax_GitHub.zip -d extracted || unzip -q World_Almax_v0.1.0_extracted.zip -d extracted
+          ls extracted
+      - name: Empacotar jogo + launcher
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "$VERSION" > extracted/launcher/version.txt
+          mkdir -p dist
+          cd extracted
+          zip -r "../dist/World_Almax_Windows.zip" jogo launcher previa README.md CLAUDE.md -x "*/.godot/*" "*.import" || true
+          cd ..
+          ls -lh dist/
+      - name: Criar Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: World Almax ${{ github.ref_name }}
+          body: |
+            World Almax ${{ github.ref_name }} — pacote com projeto Godot, launcher com atualização automática e instalador.
+            Baixe `World_Almax_Windows.zip` ou rode o instalador. O launcher busca novas releases sozinho.
+          files: dist/World_Almax_Windows.zip
+          draft: false
+          prerelease: false
